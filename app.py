@@ -54,7 +54,10 @@ with tab_trust:
     k[1].metric("Still needed for 82%", f"{row['gap_to_82_pts']:.1f} pts")
     k[2].metric("Last 3 months vs a year earlier", f"{row['recent_3m_pct']:.1f}%",
                 f"{row['autumn_yoy_change_pts']:+.1f} pts")
-    k[3].metric("Status", row["status"])
+    # st.metric truncates long text, so the status label is written out in full
+    k[3].markdown(f"<p style='font-size:0.875rem;margin:0 0 0.4rem 0'>Status</p>"
+                  f"<p style='font-size:1.5rem;line-height:1.25;margin:0'>{row['status']}</p>",
+                  unsafe_allow_html=True)
 
     fig = go.Figure()
     fig.add_scatter(x=m["month"], y=m["pct_4h"], name="All types (headline)", mode="lines+markers",
